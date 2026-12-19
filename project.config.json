@@ -1,0 +1,65 @@
+{
+  "description": "小妖别进城：西游守城 微信小游戏项目配置",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "file",
+        "value": "index.html"
+      },
+      {
+        "type": "glob",
+        "value": "*.html"
+      },
+      {
+        "type": "glob",
+        "value": "*.md"
+      },
+      {
+        "type": "file",
+        "value": ".DS_Store"
+      },
+      {
+        "type": "glob",
+        "value": "**/.DS_Store"
+      },
+      {
+        "type": "glob",
+        "value": "截屏*.png"
+      },
+      {
+        "type": "glob",
+        "value": "mod_*.js"
+      },
+      {
+        "type": "glob",
+        "value": "*.zip"
+      }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "postcss": false,
+    "minified": true,
+    "newFeature": true,
+    "autoAudits": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": false,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "ignoreDevUnusedFiles": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "compileType": "game",
+  "libVersion": "latest",
+  "appid": "wxREDACTED",
+  "projectname": "xiaoyao_castle_defense",
+  "condition": {}
+}
