@@ -1,0 +1,36 @@
+// game_main.js 第 8 段 / 共 10 段，行号 246-280（共 350 行）
+  hudBox(x,y+d,52,48,13,c[0],c[1],c[2],1.8,3-d,.42),cuR(ctx,x+2,y+d+2,48,44,11),ctx.lineWidth=1,ctx.strokeStyle="rgba(255,248,215,.55)",ctx.stroke();
+  var cx=x+26,cy=y+d+19;ctx.save();ctx.fillStyle="#fff";ctx.strokeStyle=c[2];ctx.lineWidth=1.5;
+  cuR(ctx,cx-4.5,cy-9,9,17,1.5);ctx.fill();ctx.stroke();
+  cuR(ctx,cx-13.5,cy-3,9,11,1.5);ctx.fill();ctx.stroke();
+  cuR(ctx,cx+4.5,cy+1,9,7,1.5);ctx.fill();ctx.stroke();
+  ctx.fillStyle=c[2];ctx.font="bold 8px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("1",cx,cy-2.5);ctx.fillText("2",cx-9,cy+2.5);ctx.fillText("3",cx+9,cy+4.5);ctx.restore();
+  cuT(ctx,"排行",x+26,y+d+39,10.5,"#fff",c[2],2.6);
+  hudHit("rankBtn",x,y,52,51,openRank);
+}
+function openRank(){try{sfx("tap")}catch(t){}try{xyLbPush("open")}catch(t){}try{xyLbAA().lbOpen(XYLB.lv)}catch(e){try{showToast("排行榜暂时打不开")}catch(t){}}}
+try{setTimeout(function(){xyLbPush("boot")},12e3)}catch(e){}
+try{"undefined"!=typeof wx&&wx.onHide&&wx.onHide(function(){try{xyLbPush("hide")}catch(e){}})}catch(e){}
+/* ==== 排行榜 end ==== */
+
+/* ==== 离线时长：记切后台时刻（apply10） ==== */
+var XYAW={at:"xy_away_at",acc:"xy_away_acc"};
+function xyAwGet(k){try{return+PLAT.get(k)||0}catch(e){return 0}}
+function xyAwSet(k,v){try{PLAT.set(k,String(v))}catch(e){}}
+function xyAwayMark(){xyAwGet(XYAW.at)||xyAwSet(XYAW.at,Date.now())}
+function xyAwayBack(){var at=xyAwGet(XYAW.at);if(!at)return;var d=Date.now()-at;d>0&&xyAwSet(XYAW.acc,xyAwGet(XYAW.acc)+d);xyAwSet(XYAW.at,0)}
+function xyAwaySec(now){
+  var at=xyAwGet(XYAW.at),ms=xyAwGet(XYAW.acc)+(at&&now>at?now-at:0);
+  var ls=Math.floor((now-(MC.lastSeen||now))/1e3);
+  return Math.max(ls,Math.floor(ms/1e3))
+}
+function xyAwayClear(){xyAwSet(XYAW.at,0),xyAwSet(XYAW.acc,0)}
+
+/* ==== 扫荡结果弹窗（248d）==== */
+var SWR={st:-1,list:[],tot:null,t0:0},SWR_BG=3;
+function openSweepRes(st,list,tot){
+  SWR={st:st,list:list,tot:tot,t0:Date.now(),bg:SWR_BG};
+  try{closeAllModals()}catch(e){}
+  CUI_M.swres="avatarModal";_domCls("avatarModal","add","on");
+  try{var cv=document.getElementById("cuiCv_avatar");cv&&!cv._cui&&cuiBind(cv)}catch(e){}

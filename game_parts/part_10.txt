@@ -1,0 +1,36 @@
+// game_main.js 第 10 段 / 共 10 段，行号 316-350（共 350 行）
+  if(3===k){
+    var im=swVaultImg();cuR(t,X,Y,W,H,16);t.clip();if(im){var ir=im.width/im.height,dw=W,dh=W/ir;dh<H&&(dh=H,dw=H*ir);t.drawImage(im,X+(W-dw)/2,Y+(H-dh)/2,dw,dh)}else{t.fillStyle=cuG(t,Y,Y+H,"#5a3a22","#2a1608");t.fillRect(X,Y,W,H)}
+    t.restore();t.save();cuR(t,X,Y,W,H,16);t.lineWidth=3;t.strokeStyle="#2a1206";t.stroke();cuR(t,X+4,Y+4,W-8,H-8,13);t.lineWidth=1.6;t.strokeStyle="#c89a5a";t.stroke();
+  }else if(1===k){
+    cuR(t,X,Y,W,H,16);t.fillStyle=cuG(t,Y,Y+H,"#a8281a","#6a1008");t.fill();t.lineWidth=2.4;t.strokeStyle="#3a0602";t.stroke();
+    cuR(t,X+7,Y+7,W-14,H-14,12);t.lineWidth=2;t.strokeStyle="#e0b050";t.stroke();
+    cuR(t,X+14,Y+14,W-28,H-28,9);t.fillStyle=cuG(t,Y+14,Y+H-14,"#8a1c10","#5a0c06");t.fill();
+    [[X+7,Y+7,1,1],[X+W-7,Y+7,-1,1],[X+7,Y+H-7,1,-1],[X+W-7,Y+H-7,-1,-1]].forEach(function(c){t.beginPath();t.moveTo(c[0],c[1]+22*c[3]);t.lineTo(c[0],c[1]);t.lineTo(c[0]+22*c[2],c[1]);t.lineWidth=4;t.strokeStyle="#e8c060";t.stroke()});
+  }else{
+    cuR(t,X,Y,W,H,10);t.fillStyle="#c8a868";t.fill();t.clip();
+    for(var sx=X,i=0;sx<X+W;sx+=26,i++){t.fillStyle=cuG(t,Y,Y+H,i%2?"#e6cf98":"#dcc288",i%2?"#cfb27a":"#c6a86e");t.fillRect(sx,Y,24,H);t.fillStyle="rgba(90,60,20,.35)";t.fillRect(sx+24,Y,2,H)}
+    t.fillStyle="#6a4018";[Y+12,Y+H-12].forEach(function(ry){t.fillRect(X,ry-2,W,4)});
+    t.restore();t.save();cuR(t,X,Y,W,H,10);t.lineWidth=2.4;t.strokeStyle="#5a3810";t.stroke();
+  }
+  t.restore();
+  if(3===k)return xyPlaque(t,X+W/2,Y+1,"扫荡完成",18);
+  var tw=Math.max(170,cuW(t,"扫荡完成",20)+70);cuCandy(t,X+W/2-tw/2,Y-18,tw,38,19,1===k||3===k?"#ffe07a":"#8a5a2a",1===k||3===k?"#e0a020":"#5a3414",1===k||3===k?"#5a2a00":"#2a1606",3.5);cuT(t,"扫荡完成",X+W/2,Y+1,20,"#fff",1===k||3===k?"#5a2a00":"#2a1606",5);
+}
+var __swVI=null;function swVaultImg(){if(__swVI)return __swVI.ok?__swVI.im:null;__swVI={ok:0,im:null};try{var im=wx.createImage();im.onload=function(){__swVI.ok=1;__swVI.im=im;try{"swres"===CUI.id&&cuiDraw()}catch(e){}};im.src="castle3d/swres_vault.jpg"}catch(e){}return null}
+try{setTimeout(swVaultImg,3000)}catch(e){}
+
+var SWR_LAY=0;
+function swIco(t,k,x,y,r){"g"===k?cuCoin(t,x,y,r):"d"===k?cuDew(t,x,y,r):cuJade(t,x,y,r)}
+function swV(v){return v>0?"+"+shortNum(v):"已满"}
+function swCardBody(t,x,y,CW,CH,it){
+  var R=[["g",it[0]],["d",it[1]],["j",it[2]]];
+  if(1===SWR_LAY){R.forEach(function(a,k){var ry=y+44+k*26;k&&(t.save(),t.strokeStyle="rgba(150,100,50,.3)",t.setLineDash([3,3]),t.beginPath(),t.moveTo(x+10,ry-13),t.lineTo(x+CW-10,ry-13),t.stroke(),t.restore());
+      swIco(t,a[0],x+20,ry,8.5);var v=swV(a[1]);cuT(t,v,x+CW-10,ry+.5,cuFit(t,v,CW-42,14,9),a[1]>0?"#5a2a08":"#a89070",null,0,"right")});return}
+  if(2===SWR_LAY){var g=R[0];swIco(t,"g",x+CW/2,y+46,12);var v=swV(g[1]);cuT(t,v,x+CW/2,y+73,cuFit(t,v,CW-12,17,10),"#7a3a08");
+      t.save();t.strokeStyle="rgba(150,100,50,.3)";t.beginPath();t.moveTo(x+10,y+88);t.lineTo(x+CW-10,y+88);t.moveTo(x+CW/2,y+93);t.lineTo(x+CW/2,y+CH-8);t.stroke();t.restore();
+      [R[1],R[2]].forEach(function(a,k){var cx=x+CW/4+k*CW/2;swIco(t,a[0],cx,y+100,7);var v=swV(a[1]);cuT(t,v,cx,y+115,cuFit(t,v,CW/2-6,11,8),a[1]>0?"#5a2a08":"#a89070")});return}
+  R.forEach(function(a,k){var ry=y+44+k*27;swIco(t,a[0],x+20,ry,9);var v=swV(a[1]);cuT(t,v,x+34,ry+.5,cuFit(t,v,CW-40,14,9),a[1]>0?"#5a2a08":"#a89070",null,0,"left")});
+}
+
+try{setTimeout(function(){try{swTokenImg();swVaultImg()}catch(e){}},3500)}catch(e){}

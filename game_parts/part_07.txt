@@ -1,0 +1,36 @@
+// game_main.js 第 7 段 / 共 10 段，行号 211-245（共 350 行）
+  hudHit("clubBtn",x,y,52,51,openGameClub);
+}
+function openGameClub(){
+  try{sfx("tap")}catch(t){}
+  if(!GCLUB.ok){try{showToast("请升级微信后打开游戏圈")}catch(t){}return}
+  if(GCLUB.busy)return;GCLUB.busy=!0;
+  var done=function(){GCLUB.busy=!1};
+  try{
+    var pm=wx.createPageManager();
+    Promise.resolve(pm.load({openlink:GCLUB.link})).then(function(){return pm.show()}).then(done,function(e){done();try{console.warn("游戏圈打开失败",e)}catch(t){}try{showToast("游戏圈暂时打不开，稍后再试")}catch(t){}});
+    setTimeout(done,5e3)
+  }catch(e){done();try{showToast("游戏圈暂时打不开，稍后再试")}catch(t){}}
+}
+/* ==== 游戏圈 end ==== */
+
+/* ==== TapTap 排行榜（仅 APK：wx.__apk 且 AndroidApp.lbOpen 存在） ==== */
+var XYLB={lv:"9zl5avqu0eafobwtf0",raid:"5zcnxadulvv43q1ubl",wave:"emmz7ydfr7zzdmcjin",busy:!1,key:"xy_lbsent"};
+function xyLbAA(){try{return("undefined"!=typeof GameGlobal&&GameGlobal.AndroidApp)||("undefined"!=typeof window&&window.AndroidApp)||null}catch(e){return null}}
+function xyLbOn(){try{var A=xyLbAA();return"undefined"!=typeof wx&&wx.__apk&&!!A&&!!A.lbOpen}catch(e){return!1}}
+function xyLbVals(){var m=MC||{},lv=0,st=m.stars||[];for(var i=0;i<st.length;i++)(+st[i]||0)>0&&(lv=i+1);
+  return{lv:lv,raid:Math.floor(+(m.raidPts&&m.raidPts.total)||0),wave:Math.floor(+m.endlessBest||0)}}
+function xyLbPush(why){
+  if(!xyLbOn()||XYLB.busy||!MC)return;
+  try{if(devRemembered())return}catch(e){}           /* 开过测试面板的设备不上报，防止改档刷榜 */
+  if(void 0!==DEV_BOSS&&DEV_BOSS)return;
+  var v=xyLbVals(),sent={};try{sent=JSON.parse(PLAT.get(XYLB.key)||"{}")||{}}catch(e){}
+  var items=[],k;for(k in v)v[k]>0&&v[k]>(+sent[k]||0)&&items.push({id:XYLB[k],k:k,s:v[k]});
+  if(!items.length)return;XYLB.busy=!0;
+  (("undefined"!=typeof GameGlobal&&GameGlobal)||window).__lbCb=function(code){XYLB.busy=!1;if(code===0){items.forEach(function(it){sent[it.k]=it.s});try{PLAT.set(XYLB.key,JSON.stringify(sent))}catch(e){}}};
+  try{xyLbAA().lbSubmit(JSON.stringify(items.map(function(it){return{id:it.id,score:it.s}})))}catch(e){XYLB.busy=!1}
+  setTimeout(function(){XYLB.busy=!1},15e3)
+}
+function drawRankTile(x,y){
+  if(!xyLbOn())return;
+  var c=hudCol("gold"),d=hudPressed("rankBtn")?2:0;

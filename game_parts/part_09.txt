@@ -1,0 +1,36 @@
+// game_main.js 第 9 段 / 共 10 段，行号 281-315（共 350 行）
+  cuiShow("swres");
+  /* 逐条出现：每 160ms 重画一次 */
+  var n=0,tk=function(){if("swres"!==CUI.id)return;n++;try{cuiDraw()}catch(e){}n<list.length+3&&setTimeout(tk,160)};setTimeout(tk,160);
+}
+function swrAmt(t,x,y,kind,v,fs){
+  var r=fs*.62;"g"===kind?cuCoin(t,x+r,y,r):"d"===kind?cuDew(t,x+r,y,r):cuJade(t,x+r,y,r);
+  var s=v>0?"+"+shortNum(v):"已满";cuT(t,s,x+2*r+5,y+.5,fs,v>0?"#5a2a08":"#a89070",null,0,"left");return 2*r+5+cuW(t,s,fs)
+}
+CUI_DRAW.swres=function(t){
+  var L=SWR.list,N=L.length,W=Math.max(420,Math.min(640,140+N*112)),H=286,X=(844-W)/2,Y=62,A=LEVELS[SWR.st]||{};
+  CUI.__B=1;cuBase(t,"#8a5a30","#2a1606",X,Y,W,H,closeAllModals);if(SWR.bg)swBgAlt(t,X,Y,W,H,SWR.bg);else{CUI.__T="扫荡完成";shopBPanel(t,X,Y,W,H);CUI.__T=null}
+  var sub="第 "+(A.id||"")+" 关 · "+(A.n||"")+"　共扫荡 "+N+" 次",sw0=cuW(t,sub,12)+28;smnTag(t,X+W/2-sw0/2,Y+24,sw0,22,"#7a4e2a");cuT(t,sub,X+W/2,Y+35.5,12,"#ffeec4","#2a1206",2.4);
+  var shown=Math.min(N,Math.floor((Date.now()-SWR.t0)/160)+1),CW=102,CH=124,GP=10,tw=N*CW+(N-1)*GP,x0=X+W/2-tw/2,cy0=Y+58;
+  for(var i=0;i<shown;i++){var x=x0+i*(CW+GP),y=cy0,it=L[i];
+    cuR(t,x+2,y+4,CW,CH,12);t.fillStyle="rgba(20,8,0,.35)";t.fill();
+    var dk=3===SWR.bg;cuR(t,x,y,CW,CH,12);t.fillStyle=dk?cuG(t,y,y+CH,"rgba(64,30,12,.92)","rgba(32,13,4,.95)"):cuG(t,y,y+CH,"#fbeed2","#ecd3a4");t.fill();t.lineWidth=1.6;t.strokeStyle=dk?"#c89a5a":"#a8743a";t.stroke();
+    xyRibbon(t,x+CW/2,y+15,CW-18,22,"第 "+(i+1)+" 次",12);
+    dk&&(XY_DK=1);swCardBody(t,x,y,CW,CH,it);XY_DK=0;
+  }
+  var T=SWR.tot,ty=cy0+CH+14;
+  if(shown>=N&&N>1){var bw=Math.min(W-60,420),bx=X+W/2-bw/2;cuR(t,bx,ty,bw,36,18);t.fillStyle=cuG(t,ty,ty+36,"#5a3418","#3a1e0a");t.fill();t.lineWidth=1.6;t.strokeStyle="#c89a5a";t.stroke();
+    cuT(t,"合计",bx+30,ty+18.5,14,"#ffe7a8",null,0);var cx=bx+62;
+    [["g",T.g],["d",T.d],["j",T.j]].forEach(function(a){"g"===a[0]?cuCoin(t,cx+9,ty+18,9):"d"===a[0]?cuDew(t,cx+9,ty+18,9):cuJade(t,cx+9,ty+18,9);var v=a[1]>0?"+"+shortNum(a[1]):"已满";cuT(t,v,cx+23,ty+18.5,14,"#fff4dc",null,0,"left");cx+=23+cuW(t,v,14)+18})}
+  var by=Y+H-44,sw=swState(),k=Math.min(5,sw.c,XY_SW_CAP-sw.n);
+  if(3===SWR.bg){var info="×"+sw.c+"　今日 "+sw.n+"/"+XY_SW_CAP,iw=cuW(t,info,12)+44;cuR(t,X+20,by+1,iw,28,14);t.fillStyle="rgba(30,14,4,.82)";t.fill();t.lineWidth=1.2;t.strokeStyle="#c89a5a";t.stroke();var tk=swTokenImg();tk&&t.drawImage(tk,X+28,by-3,19,36);cuT(t,info,X+52,by+15.5,12,"#ffe7a8",null,0,"left")}
+  else{var info="扫荡卡 ×"+sw.c+"　今日 "+sw.n+"/"+XY_SW_CAP;cuT(t,info,X+30,by+15,11,1===SWR.bg?"#ffe7a8":"#7a4e2a",null,0,"left")}
+  if(k>0){cuCandy(t,X+W-250,by,110,30,15,"#ffb24a","#e8701a","#6a2a00",3);cuT(t,"再扫×"+k,X+W-195,by+15.5,14,"#fff","#6a2a00",3);
+    cuHit(X+W-250,by-4,110,38,function(){var st=SWR.st;closeAllModals();sweepStage(st,k)})}
+  cuCandy(t,X+W-132,by,108,30,15,"#8af04a","#3fae1a","#1f5a0a",3);cuT(t,"确定",X+W-78,by+15.5,15,"#fff","#1f3a0a",3);cuHit(X+W-132,by-4,108,38,closeAllModals);
+  CUI.__B=0;
+};
+
+/* 备选底：1 朱红漆木，2 竹简 */
+function swBgAlt(t,X,Y,W,H,k){
+  t.save();cuR(t,X+3,Y+6,W,H,16);t.fillStyle="rgba(20,6,0,.45)";t.fill();

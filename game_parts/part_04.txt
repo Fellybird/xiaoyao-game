@@ -1,0 +1,36 @@
+// game_main.js 第 4 段 / 共 10 段，行号 106-140（共 350 行）
+  cuR(n,ax,ay,aw,ah,12); n.lineWidth=1.2; n.strokeStyle="rgba(138,94,42,.45)"; n.stroke();
+  var __pi=__barPort(k);
+  if(__pi){var pr=Math.max(aw/__pi.width,ah/__pi.height),pw2=__pi.width*pr,ph2=__pi.height*pr;n.save();cuR(n,ax,ay,aw,ah,12);n.clip();try{n.imageSmoothingEnabled=!0;n.imageSmoothingQuality="high"}catch(q){}n.drawImage(__pi,ax+(aw-pw2)/2,ay+(ah-ph2),pw2,ph2);if(lk){n.fillStyle="rgba(90,80,70,.55)";n.fillRect(ax,ay,aw,ah)}n.restore();cuR(n,ax,ay,aw,ah,12);n.lineWidth=1.2;n.strokeStyle="rgba(138,94,42,.45)";n.stroke();}
+  else{var art=t.troopArt(k); if(lk&&art)art=t.gray("tr_"+k,art,1,.55);
+  if(art&&art.width){var sc=Math.min((aw-16)/art.width,(ah-20)/art.height),iw=art.width*sc,ih=art.height*sc; n.drawImage(art,ax+aw/2-iw/2,ay+ah-10-ih,iw,ih);}}
+  var rx=ax+aw+14, ry=py+26;
+  t.txt(n,c.n,rx,ry,20,"#3a1e0e","rgba(255,255,255,.8)",3,"left",900);
+  var lt="Lv."+lv+" / "+mx, lw=t.tw(n,lt,12,900)+18, nx0=rx+t.tw(n,c.n,20,900)+10;
+  cuR(n,nx0,ry-11,lw,22,11); n.fillStyle=L(n,ry-11,ry+11,"#ffe39a","#d89a20"); n.fill(); n.lineWidth=1.2; n.strokeStyle="#8a5a10"; n.stroke();
+  t.txt(n,lt,nx0+lw/2,ry+.5,12,"#5a3000",null,0,"center",900);
+  var role=void 0!==CU_TROOP_ROLE&&CU_TROOP_ROLE[k]||c.role||"";
+  t.txt(n,role+" · 人口 "+c.pop,rx,ry+22,11.5,"#7a4b1e",null,0,"left",800);
+  var hp0=Math.round(c.hp*tlvHp(k)),dm0=Math.round(c.dm*tlvDm(k)*10)/10,hp1=Math.round(c.hp*tlvHpAt(k,lv+1)),dm1=Math.round(c.dm*tlvDmAt(k,lv+1)*10)/10,sy=ry+48,cw=226;
+  [["血量",hp0,hp1],["攻击",dm0,dm1]].forEach(function(q,i){var yy=sy+i*26;cuR(n,rx,yy-11,cw,22,8);n.fillStyle="rgba(138,94,42,.10)";n.fill();
+    t.txt(n,q[0],rx+10,yy,12,"#7a4b1e",null,0,"left",800);t.txt(n,String(q[1]),rx+56,yy,14,"#3a1e0e",null,0,"left",900);
+    full||(t.txt(n,"→",rx+122,yy,13,"#3fae1a",null,0,"center",900),t.txt(n,String(q[2]),rx+138,yy,14,"#2a8a1a",null,0,"left",900));});
+  var sk=c.d||"",skY=sy+52; cuR(n,rx,skY-11,cw,22,8); n.fillStyle="rgba(200,120,30,.13)"; n.fill();
+  t.txt(n,sk,rx+8,skY,t.fit?t.fit(n,sk,cw-14,11,8,800):11,"#3a1e0e",null,0,"left",800);
+  var __tc=XY_TCOL[k];
+  if("footman"===k||__tc){
+    var tiers="footman"===k?[["footman_t1_frames",XY_TNAME.footman[0],"1-3"],["footman_t2_frames",XY_TNAME.footman[1],"4-7"],["footman_frames",XY_TNAME.footman[2],"8-11"],["footman_t4_frames",XY_TNAME.footman[3],"12-15"]]:[[tlvColKeys(k)[0],XY_TNAME[k][0],"1-"+(__tc[0]-1)],[tlvColKeys(k)[1],XY_TNAME[k][1],__tc[0]+"-"+(__tc[1]-1)],[tlvColKeys(k)[2],XY_TNAME[k][2],__tc[1]+(__tc[1]<mx?"-"+mx:"")]],
+        cur="footman"===k?lv<=3?0:lv<=7?1:lv<=11?2:3:tlvColIdx(k),ty=skY+18;
+    tiers.forEach(function(q,i){var bx=rx+i*57,on=i===cur;cuR(n,bx,ty,53,60,8);n.fillStyle=on?"rgba(255,226,140,.9)":"rgba(255,255,255,.55)";n.fill();n.lineWidth=on?2.2:1;n.strokeStyle=on?"#e8a010":"rgba(138,94,42,.35)";n.stroke();
+      var __tp=__barPort(k,__barPortF(q[0]));if(__tp){n.save();cuR(n,bx+3,ty+3,47,41,6);n.clip();var tr=46/__tp.height,tw2=__tp.width*tr,th2=__tp.height*tr;i>cur&&(n.globalAlpha=.6);n.drawImage(__tp,bx+26.5-tw2/2,ty+44-th2,tw2,th2);n.restore();}else{var fa=__tlvThumb(t,q[0]); if(!fa&&"function"==typeof SPRITE_RIG.loadAtlas)try{SPRITE_RIG.loadAtlas(q[0],"subpkg_heroes/assets/troops/"+q[0]+".png")}catch(x){}
+      if(fa&&fa.width){var s2=Math.min(50/fa.width,38/fa.height);n.save();i>cur&&(n.globalAlpha=.55);n.drawImage(fa,bx+26.5-fa.width*s2/2,ty+40-fa.height*s2,fa.width*s2,fa.height*s2);n.restore();}}
+      t.txt(n,q[1],bx+26.5,ty+47,10,on?"#6a3a00":"#7a4b1e",null,0,"center",900);t.txt(n,"Lv."+q[2],bx+26.5,ty+56,8,"#8a6a40",null,0,"center",800);});
+  }
+  var skx=rx+cw+12, sw=px+pw-10-skx, sky=py+12;
+  t.txt(n,"升级技能",skx,sky+6,11.5,"#a85a10",null,0,"left",900);
+  (XY_TSK[k]||[]).forEach(function(q,i){var yy=sky+16+i*42,on=lv>=q[0],nx=!on&&lv+1===q[0];
+    cuR(n,skx,yy,sw,37,9);n.fillStyle=on?"rgba(255,214,110,.55)":nx?"rgba(140,220,110,.22)":"rgba(120,110,100,.12)";n.fill();n.lineWidth=on?1.6:1;n.strokeStyle=on?"#d89a20":nx?"#3fae1a":"rgba(120,110,100,.35)";n.stroke();
+    t.txt(n,"Lv."+q[0],skx+7,yy+11,9.5,on?"#8a5a10":"#8a8278",null,0,"left",900);t.txt(n,q[1],skx+42,yy+11,12,on?"#3a1e0e":"#7a7266",null,0,"left",900);
+    t.txt(n,q[2],skx+7,yy+27,t.fit?t.fit(n,q[2],sw-60,10,8,800):10,on?"#5a3a1a":"#8a8278",null,0,"left",800);
+    t.txt(n,on?"已解锁":nx?"下一级":"未解锁",skx+sw-7,yy+27,9,on?"#3fae1a":nx?"#2a8a1a":"#9a9286",null,0,"right",900);});
+  // ---- bottom action row ----
