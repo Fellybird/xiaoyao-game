@@ -1,0 +1,52 @@
+{
+  "deviceOrientation": "landscape",
+  "showStatusBar": false,
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "subpackages": [
+    {
+      "name": "subpkg_monsters",
+      "root": "subpkg_monsters/"
+    },
+    {
+      "name": "subpkg_heroes",
+      "root": "subpkg_heroes/"
+    },
+    {
+      "name": "subpkg_heroes2",
+      "root": "subpkg_heroes2/"
+    },
+    {
+      "name": "subpkg_heroes3",
+      "root": "subpkg_heroes3/"
+    },
+    {
+      "name": "subpkg_bosses",
+      "root": "subpkg_bosses/"
+    },
+    {
+      "name": "subpkg_bg",
+      "root": "subpkg_bg/"
+    },
+    {
+      "name": "subpkg_audio",
+      "root": "subpkg_audio/"
+    },
+    {
+      "name": "subpkg_cover",
+      "root": "subpkg_cover/"
+    },
+    {
+      "name": "subpkg_ui",
+      "root": "subpkg_ui/"
+    },
+    {
+      "name": "subpkg_raid",
+      "root": "subpkg_raid/"
+    }
+  ]
+}
